@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "policy_id": "vehicle-city-demo",
+  "software_version": "drive-stack-3.2.0",
+  "policy_version": "2026.07",
+  "nodes": [
+    {"id": "autonomy", "kind": "subject"},
+    {"id": "brake_controller", "kind": "service"},
+    {"id": "brake_actuator", "kind": "effect", "effect": "vehicle.brake"},
+    {"id": "steering_controller", "kind": "service"},
+    {"id": "steer_actuator", "kind": "effect", "effect": "vehicle.steer"},
+    {"id": "telemetry", "kind": "subject"}
+  ],
+  "edges": [
+    {"from": "autonomy", "to": "brake_controller", "authority": "service.brake.invoke"},
+    {"from": "brake_controller", "to": "brake_actuator", "authority": "effect.brake.command"},
+    {"from": "autonomy", "to": "steering_controller", "authority": "service.steer.invoke"},
+    {"from": "steering_controller", "to": "steer_actuator", "authority": "effect.steer.command"},
+    {"from": "telemetry", "to": "steering_controller", "authority": "telemetry.steer.invoke"}
+  ],
+  "grants": [
+    "effect.brake.command",
+    "effect.steer.command",
+    "service.brake.invoke",
+    "service.steer.invoke"
+  ],
+  "required_effects": [
+    {"source": "autonomy", "effect": "vehicle.brake"},
+    {"source": "autonomy", "effect": "vehicle.steer"}
+  ],
+  "forbidden_effects": [
+    {"source": "telemetry", "effect": "vehicle.steer"}
+  ]
+}
+

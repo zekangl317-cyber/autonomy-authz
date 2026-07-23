@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "policy_id": "bad-policy",
+  "software_version": "stack-1",
+  "policy_version": "policy-1",
+  "nodes": [{"id": "source", "kind": "subject"}],
+  "edges": [],
+  "grants": [],
+  "required_effects": [],
+  "forbidden_effects": [],
+  "unexpected": true
+}
+

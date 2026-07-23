@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "policy_id": "warehouse-robot-demo",
+  "software_version": "robot-stack-1.8.4",
+  "policy_version": "2026.04",
+  "nodes": [
+    {"id": "mission", "kind": "subject"},
+    {"id": "motion_planner", "kind": "service"},
+    {"id": "base_drive", "kind": "effect", "effect": "robot.move"},
+    {"id": "diagnostics", "kind": "subject"},
+    {"id": "tool_controller", "kind": "service"},
+    {"id": "gripper", "kind": "effect", "effect": "robot.grip"}
+  ],
+  "edges": [
+    {"from": "mission", "to": "motion_planner", "authority": "service.motion.invoke"},
+    {"from": "motion_planner", "to": "base_drive", "authority": "effect.move.command"},
+    {"from": "diagnostics", "to": "tool_controller", "authority": "diagnostics.tool.invoke"},
+    {"from": "mission", "to": "tool_controller", "authority": "mission.tool.invoke"},
+    {"from": "tool_controller", "to": "gripper", "authority": "effect.grip.command"}
+  ],
+  "grants": [
+    "effect.grip.command",
+    "effect.move.command",
+    "service.motion.invoke"
+  ],
+  "required_effects": [
+    {"source": "mission", "effect": "robot.move"}
+  ],
+  "forbidden_effects": [
+    {"source": "diagnostics", "effect": "robot.grip"}
+  ]
+}
+

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autonomy-authz"
+version = "0.1.0"
+description = "Effect-aware authorization analysis for bounded vehicle and robot service graphs"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "autonomy-authz contributors" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.scripts]
+autonomy-authz = "autonomy_authz.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
